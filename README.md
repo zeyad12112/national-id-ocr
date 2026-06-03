@@ -1,64 +1,111 @@
-# Egyptian National ID OCR - MATLAB Project
+# 🪪 Egyptian National ID OCR — MATLAB
 
-## Goal
-Detect and recognize the 14-digit Egyptian national ID number from an ID-card image.
+A computer vision pipeline that detects and recognizes the **14-digit Egyptian National ID number** from a photo of an ID card. Built entirely in MATLAB using image processing, morphology, and machine learning.
 
-## Main pipeline
-1. Detect card using segmentation + morphology + region properties.
-2. Correct small rotation using Hough transform.
-3. Crop the national-ID number region using relative card coordinates.
-4. Preprocess using grayscale, histogram equalization, adaptive thresholding, morphology.
-5. Segment digits using connected components and region properties.
-6. Recognize digits using:
-   - trained CNN model if `trainedDigitNet.mat` exists,
-   - otherwise handcrafted template matching if templates exist,
-   - otherwise MATLAB OCR fallback.
-7. Show result in GUI.
+---
 
-## How to run
-### Single image test
-Open MATLAB in this folder and run:
+## 🔍 How It Works
+
+```
+Input Image
+    ↓
+1. Card Detection     — segmentation + morphology + region properties
+2. Rotation Correction — Hough transform to fix tilt
+3. Region Cropping    — extract ID number area using relative coordinates
+4. Preprocessing      — grayscale → histogram equalization → adaptive threshold → morphology
+5. Digit Segmentation — connected components + region properties
+6. Recognition        — CNN model → template matching → MATLAB OCR (fallback chain)
+    ↓
+Output: 14-digit ID string
+```
+
+---
+
+## ✨ Features
+
+- **3-tier recognition fallback**: trained CNN → template matching → MATLAB OCR engine
+- **GUI application** with browse, batch processing, and live camera capture
+- **Rotation correction** using Hough transform
+- **Arabic digit support** on Egyptian ID cards
+- **Batch processing** — run all seen test cases and export CSV results
+
+---
+
+## 📁 Project Structure
+
+```
+NationalID_OCR_Project/
+├── main.m                    # Run single image through full pipeline
+├── processNationalID.m       # Core pipeline (detection → recognition)
+├── detectCard.m              # Card segmentation and detection
+├── extractIDRegion.m         # Crop the ID number region
+├── preprocessIDRegion.m      # Grayscale, threshold, morphology
+├── segmentDigits.m           # Connected-component digit segmentation
+├── recognizeDigitsModel.m    # CNN-based recognition
+├── recognizeDigitsTemplate.m # Template matching recognition
+├── recognizeDigitsOCR.m      # MATLAB OCR fallback
+├── trainDigitModel.m         # Train the CNN on your dataset
+├── augmentDigitDataset.m     # Data augmentation
+├── appGUI.m                  # Full GUI application
+└── runAllSeenCases.m         # Batch test runner
+```
+
+---
+
+## 🚀 How to Run
+
+### Single image
 ```matlab
 main
 ```
-
-### All seen cases
-```matlab
-runAllSeenCases
-```
-Results are saved in `results/seen_results.csv`.
 
 ### GUI
 ```matlab
 appGUI
 ```
 
-## GUI buttons
-1. BROWSE single image
-2. BROWSE ALL SEEN cases
-3. ACQUIRE image from camera
-
-## Templates folder
-Put one binary image for each digit:
-```text
-templates/0.png ... templates/9.png
-```
-Use `makeTemplatesFromImage.m` to manually crop templates from a clear card image.
-
-## Dataset folder for data-driven model
-Structure:
-```text
-dataset/0/*.png
-dataset/1/*.png
-...
-dataset/9/*.png
-```
-Use:
+### Batch test all cases
 ```matlab
-createDigitDatasetFromSeen
-augmentDigitDataset
-trainDigitModel
+runAllSeenCases
+% Results saved to results/seen_results.csv
 ```
 
-## Important note
-For best data-driven results, label real segmented digits from your card images, augment them, then train the CNN.
+---
+
+## 🏋️ Train Your Own Model
+
+```matlab
+% 1. Create dataset from seen cases
+createDigitDatasetFromSeen
+
+% 2. Augment for more training data
+augmentDigitDataset
+
+% 3. Train CNN
+trainDigitModel
+% Saves trainedDigitNet.mat
+```
+
+Dataset structure required:
+```
+dataset/
+├── 0/*.png
+├── 1/*.png
+...
+└── 9/*.png
+```
+
+---
+
+## 🛠️ Tech Stack
+
+- **MATLAB** — Image Processing Toolbox, Computer Vision Toolbox, Deep Learning Toolbox
+- **CNN** — custom digit classifier trained on segmented ID digits
+- **Hough Transform** — rotation correction
+- **Adaptive Thresholding** — robust binarization
+
+---
+
+## 👤 Author
+
+**Zeyad Aymen** — [github.com/zeyad12112](https://github.com/zeyad12112)
